@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Generator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="ticket">
+        <header class="ticket_head">
+            <h1 class="ticket_title">QUIZ APP</h1>
+            <span class="ticket_eyebrow">AI Quiz Generator</span>
+        </header>
+
+        <main class="ticket-body">
+            <section class="screen" id="screen-input" data-active="true">
+                <h2>Create a Quiz</h2>
+                <p class="hint">Enter your API key and quiz settings.</p>
+
+                <form id="quizForm" class="form">
+                    <label class="field">
+                        <span>Gemini API Key</span>
+                        <input class="input" type="password" id="apiKeyInput" placeholder="Enter your API key" required>
+                    </label>
+
+                    <label class="field">
+                        <span>Topic</span>
+                        <input class="input" type="text" id="topicInput" placeholder="Enter your topic" required>
+                    </label>
+
+                    <div class="field-row">
+                        <label class="field">
+                            <span>Number of Questions</span>
+                            <select class="input" id="countInput">
+                            <option value="3">3</option>
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            </select>
+                        </label>
+
+                        <label class="field">
+                            <span>Difficulty</span>
+                            <select class="input" id="difficultyInput">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn">Generate Quiz</button>
+                </form>
+            </section>
+
+            <section class="screen" id="screen-loading" data-active="false">
+                <div class="spinner" aria-label="Loading"></div>
+                <h2>Writing your Quiz</h2>
+                <p class="hint">This usually takes a few seconds.</p>
+            </section>
+
+            <section class="screen" id="screen-quiz" data-active="false">
+                <p class="kicker" id="quizTopicLabel"></p>
+                <p class="progress-text" id="quizProgress"></p>
+
+                <div class="progress-bar">
+                    <div class="progress-bar_fill" id="progressBarFill"></div>
+                </div>
+
+                <h2 id="questionText"></h2>
+                <div class="options" id="optionContainer"></div>
+
+                <div class="quiz-actions">
+                    <button type="button" class="btn btn-secondary" id="previousBtn">Previous</button>
+                    <button type="button" class="btn" id="nextBtn" disabled>Next</button>
+                </div>
+            </section>
+
+            <section class="screen" id="screen-result" data-active="false">
+                <h2 id="resultScore"></h2>
+                <div id="resultReview"></div>
+                <button type="button" class="btn" id="restartBtn">Create Another Quiz</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
